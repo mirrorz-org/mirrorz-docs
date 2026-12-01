@@ -1,24 +1,33 @@
 _: Proxmox 软件仓库
 block:
+- intro
 - proxmox
+- other
 input:
   release:
     _: Debian 版本
     option:
       trixie:
         _: Debian 13 (trixie)
+        keyring: /usr/share/keyrings/proxmox-archive-keyring.gpg
       bookworm:
         _: Debian 12 (bookworm)
+        keyring: /etc/apt/trusted.gpg.d/proxmox-release-bookworm.gpg
       bullseye:
         _: Debian 11 (bullseye)
+        keyring: /etc/apt/trusted.gpg.d/proxmox-release-bullseye.gpg
   service:
     _: 服务
     option:
       pve:
         _: Proxmox Virtual Environment (PVE)
+        component: pve-no-subscription
       pbs:
         _: Proxmox Backup Server (PBS)
+        component: pbs-no-subscription
       pbs-client:
         _: Proxmox Backup Client (PBS-CLIENT)
+        component: main
       pmg:
         _: Proxmox Mail Gateway (PMG)
+        component: pmg-no-subscription
