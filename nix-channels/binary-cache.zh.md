@@ -37,7 +37,7 @@ nix.settings.substituters = [ "{{endpoint}}/store?priority=10" ];
 查询 substituter 默认优先级：
 
 ```{ztmpl lang="bash"}
-curl {{endpoint}}/store/nix-cache-info
+curl -fsSL {{endpoint}}/store/nix-cache-info
 ```
 
 一般情况下，镜像的默认优先级为 40，与 cache.nixos.org 保持一致。
