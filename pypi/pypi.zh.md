@@ -74,13 +74,13 @@ poetry config experimental.new-installer false
 
 ### Astral uv
 
-#### 临时使用
+#### 临时使用 {#uv-temporary}
 
 ```{ztmpl lang="bash"}
 uv pip install --default-index {{endpoint}}/web/simple some-package
 ```
 
-#### 设为默认
+#### 设为默认 {#uv-default}
 
 如需为当前用户或整个系统配置镜像，请编辑以下位置的 `uv.toml`：
 
