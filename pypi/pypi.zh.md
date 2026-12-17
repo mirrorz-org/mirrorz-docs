@@ -74,73 +74,13 @@ poetry config experimental.new-installer false
 
 ### Astral uv
 
-#### 临时使用 {#uv-temporary}
+- Linux/Unix：在 `~/.config/uv/uv.toml` 或者 `/etc/uv/uv.toml`
+- Windows：在 `%AppData%\uv\uv.toml` 或者 `%ProgramData%\uv\uv.toml`
 
-```{ztmpl lang="bash"}
-uv pip install --default-index {{endpoint}}/web/simple some-package
-```
-
-#### 设为默认 {#uv-default}
-
-如需为当前用户或整个系统配置镜像，请编辑以下位置的 `uv.toml`：
-
-- Linux/Unix：`~/.config/uv/uv.toml` 或 `/etc/uv/uv.toml`
-- Windows：`%AppData%\uv\uv.toml` 或 `%ProgramData%\uv\uv.toml`
-
-如需仅为当前项目配置镜像，请编辑项目根目录下的 `uv.toml` 或 `pyproject.toml`。根据 uv 版本和配置文件选择以下一种写法。
-
-##### uv 0.13.10 及以上版本
-
-使用 [`proxy-index`](https://docs.astral.sh/uv/concepts/indexes/#proxy-indexes) 通过镜像查询和下载软件包，同时在 `uv.lock` 中保留 PyPI 的原始地址，方便与使用其他镜像或直接访问 PyPI 的用户共享锁文件。此功能目前处于预览阶段。
-
-`uv.toml`：
+填写下面的内容：
 
 ```{ztmpl lang="toml"}
 [[index]]
-name = "pypi"
-url = "https://pypi.org/simple"
-default = true
-
-[[proxy-index]]
-name = "mirror"
-url = "{{endpoint}}/web/simple"
-artifact-base-url = "{{endpoint}}/web/packages"
-proxy-for = "pypi"
-```
-
-`pyproject.toml`：
-
-```{ztmpl lang="toml"}
-[[tool.uv.index]]
-name = "pypi"
-url = "https://pypi.org/simple"
-default = true
-
-[[tool.uv.proxy-index]]
-name = "mirror"
-url = "{{endpoint}}/web/simple"
-artifact-base-url = "{{endpoint}}/web/packages"
-proxy-for = "pypi"
-```
-
-##### uv 0.13.10 之前的版本
-
-将镜像设为默认索引，镜像地址会写入 `uv.lock`。
-
-`uv.toml`：
-
-```{ztmpl lang="toml"}
-[[index]]
-name = "mirror"
-url = "{{endpoint}}/web/simple"
-default = true
-```
-
-`pyproject.toml`：
-
-```{ztmpl lang="toml"}
-[[tool.uv.index]]
-name = "mirror"
 url = "{{endpoint}}/web/simple"
 default = true
 ```
