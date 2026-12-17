@@ -1,35 +1,41 @@
-### Raspbian 简介
+### Raspberry Pi OS 基础软件源
 
-Raspbian 是专门用于 ARM 卡片式计算机 Raspberry Pi® “树莓派”的操作系统，其基于 Debian 开发，针对 Raspberry Pi 硬件优化。
+运行 `dpkg --print-architecture` 查看系统使用的软件包架构。即使运行的是 64 位内核，用户空间也可能是 32 位。
 
-Raspbian 并非由树莓派的开发与维护机构 The Raspberry Pi Foundation“树莓派基金会”官方支持。其维护者是一群 Raspberry Pi 硬件和 Debian 项目的爱好者。
+- `armhf`（32 位）使用 Raspbian 基础软件仓库，按下文配置。
+- `arm64`（64 位）使用 Debian 基础软件仓库，请参考 [Debian 帮助](../debian/)。
 
-注：Raspbian 系统由于从诞生开始就基于（为了 armhf，也必须基于）当时还是 testing 版本的 7.0/wheezy，所以 Raspbian 不倾向于使用 stable/testing 表示版本。
+两个架构还使用 [Raspberry Pi 专用软件仓库](../raspberrypi/)，需要单独配置。
 
-### 使用说明
+### 更换 Raspbian 软件源
 
-首先通过 `uname -m` 确定你使用的系统的架构。
+请先备份原文件，再根据系统中已有的文件选择一种方式。镜像地址末尾的 `/raspbian/raspbian/` 中，第一个 `raspbian` 是镜像目录名，第二个是 APT 仓库所在的子目录，两者都要保留。
 
-编辑镜像站后，请使用`sudo apt-get update`命令，更新软件源列表，同时检查您的编辑是否正确。
+#### DEB822 格式（Trixie 等）
 
-#### armv7l
+编辑 `/etc/apt/sources.list.d/raspbian.sources`，将指向 Raspbian 仓库的 `URIs` 行替换为：
+
+```{ztmpl lang="yaml"}
+URIs: {{endpoint}}/raspbian/
+```
+
+保留原有的 `Architectures: armhf`、`Suites`、`Components` 和 `Signed-By` 等字段。
+
+#### 传统格式（Bookworm、Bullseye 等）
+
+编辑 `/etc/apt/sources.list`，选择与当前系统对应的版本。仅在原配置使用了 `multiarch` 仓库时启用相应选项。
 
 ```{ztmpl lang="properties" input="release src aarch64" path="/etc/apt/sources.list"}
 deb {{endpoint}}/raspbian/ {{release}} main non-free contrib rpi
 {{src}}deb-src {{endpoint}}/raspbian/ {{release}} main non-free contrib rpi
-
+{{#multiarch}}
 {{aarch64}}deb [arch=arm64] {{endpoint}}/multiarch/ {{release}} main
+{{/multiarch}}
 ```
 
-注意：网址末尾的 `raspbian` 重复两次是必须的。因为 Raspbian 的仓库中除了 APT 软件源还包含其他代码。APT 软件源不在仓库的根目录，而在`raspbian/`子目录下。
+### 更新软件包索引
 
-#### aarch64
-
-aarch64 用户可直接参考 [Debian 帮助](../debian/)
-
-#### raspberry 镜像
-
-对于两个架构，编辑 `/etc/apt/sources.list.d/raspi.list` 文件，这需要查看 [Raspberrypi 帮助](../raspberrypi/)。
+修改完成后，运行 `sudo apt update` 更新软件包索引。
 
 ### 相关链接
 

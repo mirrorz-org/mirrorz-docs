@@ -3,20 +3,23 @@ block:
 - raspbian
 input:
   release:
-    _: 选择你的 Raspbian 对应的 Debian 版本
+    _: 选择系统对应的 Debian 版本
+    default: bookworm
     option:
       trixie:
         _: Debian 13 (trixie)
       bookworm:
         _: Debian 12 (bookworm)
+        multiarch: true
       bullseye:
         _: Debian 11 (bullseye)
+        multiarch: true
   src:
     _: 启用源码源
     note: 源码源通常用于构建和调试，开启后影响更新速度
     true: ''
     false: '# '
   aarch64:
-    _: 启用 multi-arch aarch64
+    _: 启用 arm64 多架构仓库（仅 Bookworm 和 Bullseye）
     true: ''
     false: '# '

@@ -1,24 +1,23 @@
-目前仅同步了包括 raspios 在内的几个常用版本，以及部分工具等。
+### 选择系统镜像
 
-raspios 的默认用户是 pi，密码是 raspberry，root 默认关闭。
+先在 [Raspberry Pi OS 下载页](https://www.raspberrypi.com/software/operating-systems/) 确认树莓派型号支持的系统架构，再按需要选择镜像目录。
 
-### 使用说明
+| 版本 | 64 位 | 32 位 |
+| --- | --- | --- |
+| 桌面版 | `raspios_arm64` | `raspios_armhf` |
+| 完整版（含桌面和推荐软件） | `raspios_full_arm64` | `raspios_full_armhf` |
+| Lite（无桌面） | `raspios_lite_arm64` | `raspios_lite_armhf` |
 
-目前本镜像包含如下内容：
+### 下载与写入
 
-- `imager`: Raspberry Pi Imager 官方刻录器。
-- `raspios_arm64`: Arm64 架构的 Raspberry Pi OS（Beta）
-- `raspios_armhf`: Armhf 架构的 Raspberry Pi OS
-- `raspios_full_armhf`: Armhf 架构的 Raspberry Pi OS，并包含官方推荐的软件
-- `raspios_lite_arm64`: Arm64 架构的 Raspberry Pi OS（Beta，不含桌面）
-- `raspios_lite_armhf`: Armhf 架构的 Raspberry Pi OS（不含桌面）
-- `rpd_x86`: Raspberry Pi Desktop，用于 x86 架构的设备
-- `Raspberry_Pi_Education_Manual.pdf`: 教学用树莓派帮助手册
-
-需要安装 Raspberry Pi OS 时，一般下载 images 目录中的最新的即可，比如 arm64 的树莓派下载
+进入所选版本的 `images/` 目录。例如，64 位 Lite 版的下载目录为：
 
 ```{ztmpl}
 {{endpoint}}/raspios_lite_arm64/images/
 ```
 
-中最新的 zip 压缩包即可，解压完 zip 压缩包后即可开始刻录。
+打开所需日期的子目录，下载以 `.img.xz` 结尾的系统镜像。可用同目录下的 `.img.xz.sha256` 文件校验下载是否完整。
+
+使用 [Raspberry Pi Imager](https://www.raspberrypi.com/software/) 选择本地镜像文件和目标存储设备。写入会清除目标设备上的数据，请先确认设备并备份。新版 Raspberry Pi OS 没有预设的 `pi` 用户，请在 Imager 中设置用户名和密码，或在首次启动时创建用户。无显示器安装时，请提前配置网络和 SSH，详见[官方安装指南](https://www.raspberrypi.com/documentation/computers/getting-started.html)。
+
+安装后如需更换软件源，请参阅 [Raspberry Pi OS 软件源帮助](../raspberrypi/)。

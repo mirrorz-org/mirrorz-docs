@@ -1,9 +1,10 @@
-_: Raspberrypi 软件仓库
+_: Raspberry Pi 专用软件仓库
 block:
 - raspberrypi
 input:
   release:
-    _: 选择你的 Raspbian 对应的 Debian 版本
+    _: 选择系统对应的 Debian 版本
+    default: bookworm
     option:
       trixie:
         _: Debian 13 (trixie)
