@@ -1,5 +1,9 @@
 _: PyPI 软件仓库
 block:
 - pypi
+- uv
+- uv-proxy
+- uv-default
+- other
 filter:
   scheme: https

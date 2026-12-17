@@ -71,26 +71,3 @@ Poetry 尚未支持全局设置镜像。参考 [issue 1632](https://github.com/p
 ```{ztmpl lang="bash"}
 poetry config experimental.new-installer false
 ```
-
-### Astral uv
-
-- Linux/Unix：在 `~/.config/uv/uv.toml` 或者 `/etc/uv/uv.toml`
-- Windows：在 `%AppData%\uv\uv.toml` 或者 `%ProgramData%\uv\uv.toml`
-
-填写下面的内容：
-
-```{ztmpl lang="toml"}
-[[index]]
-url = "{{endpoint}}/web/simple"
-default = true
-```
-
-详情参考[官方配置文件文档](https://docs.astral.sh/uv/configuration/files/)。
-
-## Homebrew
-
-本节主要供 [Homebrew 帮助](../homebrew/)使用。
-
-```{ztmpl lang="bash"}
-export HOMEBREW_PIP_INDEX_URL="{{endpoint}}/web/simple"
-```
