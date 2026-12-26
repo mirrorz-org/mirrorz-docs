@@ -4,7 +4,7 @@ ROS 2 官方目前通过 `ros2-apt-source` 软件包管理软件仓库配置和�
 
 ### 获取 ROS 官方签名密钥
 
-如果已安装 ros2-apt-source，可跳过本节。
+如果已安装 `ros2-apt-source`，可跳过本节。
 
 安装所需工具：
 
@@ -21,17 +21,15 @@ curl -fsSL https://raw.githubusercontent.com/ros-infrastructure/ros-apt-source/m
 
 ### 添加镜像站软件源
 
-请选择与当前系统对应的发行版，然后执行以下命令：
+请选择与当前系统对应的发行版，将以下内容写入 `/etc/apt/sources.list.d/ros2-mirror.sources`：
 
-```{ztmpl lang="bash" input="release"}
-printf '%s\n' \
-    'Types: deb' \
-    'URIs: {{endpoint}}/ubuntu' \
-    'Suites: {{release}}' \
-    'Components: main' \
-    'Architectures-Remove: i386' \
-    'Signed-By: /usr/share/keyrings/ros2-archive-keyring.gpg' \
-    | {{sudo}}tee /etc/apt/sources.list.d/ros2-mirror.sources > /dev/null
+```{ztmpl lang="yaml" input="release" path="/etc/apt/sources.list.d/ros2-mirror.sources"}
+Types: deb
+URIs: {{endpoint}}/ubuntu
+Suites: {{release}}
+Components: main
+Architectures-Remove: i386
+Signed-By: /usr/share/keyrings/ros2-archive-keyring.gpg
 ```
 
 镜像站暂未同步 i386 架构的软件包，因此排除该架构。
